@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário Usuário</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container{
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 500px;
+        }
+
+        h1{
+            color: #667eea;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .grupo{
+            margin-bottom: 20px;
+        }
+
+        label{
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input{
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .botoes{
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn{
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+        }
+
+        .salvar{
+            background: #667eea;
+        }
+
+        .cancelar{
+            background: #f44336;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1 th:text="${usuario.id != null} ? 'Editar Usuário' : 'Novo Usuário'">
+        Usuário
+    </h1>
+
+    <form th:action="@{/salvar}" th:object="${usuario}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="grupo">
+            <label>Nome</label>
+            <input type="text" th:field="*{nome}">
+        </div>
+
+        <div class="grupo">
+            <label>Email</label>
+            <input type="email" th:field="*{email}">
+        </div>
+
+        <div class="grupo">
+            <label>Nickname</label>
+            <input type="text" th:field="*{nickname}">
+        </div>
+
+        <div class="grupo">
+            <label>Jogo Favorito</label>
+            <input type="text" th:field="*{jogo_fav}">
+        </div>
+
+        <div class="grupo">
+            <label>Nível</label>
+            <input type="number" th:field="*{nivel}">
+        </div>
+
+        <div class="botoes">
+
+            <button type="submit" class="btn salvar">
+                💾 Salvar
+            </button>
+
+            <a th:href="@{/}" class="btn cancelar">
+                ❌ Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

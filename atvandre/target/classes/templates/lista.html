@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuários</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container{
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1{
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .topo{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .btn{
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .novo{
+            background: #667eea;
+        }
+
+        .editar{
+            background: #4CAF50;
+        }
+
+        .excluir{
+            background: #f44336;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th{
+            background: #667eea;
+            color: white;
+            padding: 15px;
+        }
+
+        td{
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover{
+            background: #f5f5f5;
+        }
+
+        .acoes{
+            display: flex;
+            gap: 10px;
+        }
+
+        .vazio{
+            text-align: center;
+            margin-top: 40px;
+            color: gray;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎮 Sistema de Usuários</h1>
+
+    <div class="topo">
+
+        <span th:text="${usuarios != null ? usuarios.size() : 0} + ' usuário(s)'">
+            0 usuários
+        </span>
+
+        <a th:href="@{/novo}" class="btn novo">
+            ➕ Novo Usuário
+        </a>
+
+    </div>
+
+    <div th:if="${usuarios != null and !usuarios.empty}">
+
+        <table>
+
+            <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Nickname</th>
+                <th>Jogo Favorito</th>
+                <th>Nível</th>
+                <th>Ações</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="usuario : ${usuarios}">
+
+                <td th:text="${usuario.id}"></td>
+
+                <td th:text="${usuario.nome}"></td>
+
+                <td th:text="${usuario.email}"></td>
+
+                <td th:text="${usuario.nickname}"></td>
+
+                <td th:text="${usuario.jogo_fav}"></td>
+
+                <td th:text="${usuario.nivel}"></td>
+
+                <td>
+
+                    <div class="acoes">
+
+                        <a th:href="@{/editar/{id}(id=${usuario.id})}"
+                           class="btn editar">
+                            ✏️ Editar
+                        </a>
+
+                        <a th:href="@{/excluir/{id}(id=${usuario.id})}"
+                           class="btn excluir"
+                           onclick="return confirm('Deseja excluir este usuário?')">
+                            🗑️ Excluir
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div th:if="${usuarios == null or usuarios.empty}" class="vazio">
+
+        <h2>Nenhum usuário cadastrado</h2>
+
+        <p>Clique em "Novo Usuário" para adicionar.</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
